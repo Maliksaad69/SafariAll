@@ -642,12 +642,54 @@ select.form-control {
   box-shadow: 0 8px 24px rgba(24, 38, 36, 0.08);
 }
 
-/* ── Refined Animations ── */
+/* ── Animations ── */
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.animate-fade-up { animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-up { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* ── Hero Ken Burns & Cinematic Motion ── */
+@keyframes kenBurnsZoomIn {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.10) translate(-1%, -1%); }
+}
+@keyframes kenBurnsZoomOut {
+  0% { transform: scale(1.12) translate(1%, 0); }
+  100% { transform: scale(1.02) translate(0, 0); }
+}
+@keyframes kenBurnsPanRight {
+  0% { transform: scale(1.06) translate(-2%, 0); }
+  100% { transform: scale(1.12) translate(2%, -1%); }
+}
+@keyframes kenBurnsPanLeft {
+  0% { transform: scale(1.06) translate(2%, 0); }
+  100% { transform: scale(1.12) translate(-2%, 1%); }
+}
+@keyframes heroProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+.ken-burns-in { animation: kenBurnsZoomIn 6s cubic-bezier(0.25, 1, 0.5, 1) forwards; will-change: transform; }
+.ken-burns-out { animation: kenBurnsZoomOut 6s cubic-bezier(0.25, 1, 0.5, 1) forwards; will-change: transform; }
+.ken-burns-right { animation: kenBurnsPanRight 6s cubic-bezier(0.25, 1, 0.5, 1) forwards; will-change: transform; }
+.ken-burns-left { animation: kenBurnsPanLeft 6s cubic-bezier(0.25, 1, 0.5, 1) forwards; will-change: transform; }
+.hero-progress-bar { animation: heroProgress 4.8s linear forwards; }
+
+/* ── Hero Text Continuous Crossfade Animation ── */
+@keyframes heroTextFade {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-hero-text {
+  animation: heroTextFade 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
 
 /* ── Left-to-Right Scrolling Ticker (WCAG Accessible Motion) ── */
 @keyframes scrollLeftToRight {
@@ -674,6 +716,13 @@ select.form-control {
     width: 100% !important;
     display: grid !important;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  }
+  .ken-burns-in,
+  .ken-burns-out,
+  .ken-burns-right,
+  .ken-burns-left {
+    animation: none !important;
+    transform: none !important;
   }
   .animate-fade-up {
     animation: none !important;
